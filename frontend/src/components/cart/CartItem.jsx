@@ -194,7 +194,7 @@ const CartItem = () => {
                                             </div>
                                             {/* Stock Message & Delete */}
                                             <div className='flex flex-wrap items-center justify-between gap-3'>
-                                                <span className='text-xs text-orange-600'>
+                                                <span className='text-xs fa-num text-orange-600'>
                                                     {item.quantity >= item.stock ? `حداکثر تعداد سفارش ${item.stock} عدد میباشد` :
                                                         item.quantity <= 1 ? 'حداقل تعداد سفارش 1 عدد میباشد' : ''
                                                     }
