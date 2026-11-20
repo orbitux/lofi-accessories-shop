@@ -1,35 +1,47 @@
 import { pool } from "../../config/database.js"
 
-export const getAllAddressesService = async () => {
+// Get all addresses belonging to the authenticated user
+export const getAllAddressesService = async (userId) => {
     const result = await pool.query(
-        "SELECT * FROM addresses"
+        "SELECT * FROM addresses WHERE user_id = $1 ORDER BY created_at DESC", [userId]
     )
     return result.rows
 }
-export const getAddressesService = async (id) => {
+// Get a specific address belonging to the authenticated user
+export const getAddressesService = async (id, userId) => {
     const result = await pool.query(
-        "SELECT * FROM addresses WHERE id = $1", [id]
+        "SELECT * FROM addresses WHERE id = $1 AND user_id = $2", [id, userId]
     )
     return result.rows[0]
 }
-export const postAddressServie = async (user_id, title, recipient_name, phone, province, city, address, postal_code) => {
+// Create a new address
+export const postAddressServie = async (userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit) => {
     const result = await pool.query(
-        "INSERT INTO addresses (user_id, title, recipient_name, phone, province, city, address, postal_code) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING * "
-        , [user_id, title, recipient_name, phone, province, city, address, postal_code]
+        "INSERT INTO addresses (user_id, title, recipient_name, phone, province, city, address, postal_code,plaque,unit) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING * "
+        , [userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit]
     )
     return result.rows[0]
 }
 
-export const updateAddressService = async (user_id, title, recipient_name, phone, province, city, address, postal_code, id) => {
+// Update an existing address
+export const updateAddressService = async (id, userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit) => {
     const result = await pool.query(
-        "UPDATE addresses SET user_id = $1, title = $2, recipient_name = $3, phone = $4, province = $5, city = $6, address = $7, postal_code = $8 WHERE id = $9 RETURNING *",
-        [user_id, title, recipient_name, phone, province, city, address, postal_code, id]
+        `UPDATE addresses SET title=$1,recipient_name=$2,phone=$3,province=$4, city = $5,
+            address = $6,
+            postal_code = $7,
+            plaque = $8,
+            unit = $9,
+            updated_at = CURRENT_TIMESTAMP
+            WHERE id = $10 AND user_id = $11 RETURNING *
+            `
+        [title, recipient_name, phone, province, city, address, postal_code, plaque, unit, id, userId]
     )
     return result.rows[0]
 }
-export const deleteAddressService = async (id) => {
+// Delete an existing address
+export const deleteAddressService = async (id, userId) => {
     const result = await pool.query(
-        "DELETE FROM addresses WHERE id = $1 RETURNING *", [id]
+        "DELETE FROM addresses WHERE id = $1 AND user_id = $2 RETURNING *", [id, userId]
     )
     return result.rows[0]
 }
