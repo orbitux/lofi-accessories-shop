@@ -8,7 +8,8 @@ import pImagesRoutes from './routes/pImagesRoutes.js'
 import addressesRoutes from './routes/addressesRoutes.js'
 import usersRoutes from './routes/usersRoutes.js'
 import cartsRoutes from './routes/cartsRoutes.js'
-import autRoutes from './routes/authRoutes.js'
+import authRoutes from './routes/authRoutes.js'
+import ordersRoutes from './routes/ordersRoute.js'
 const app = express()
 app.use(cors({
     origin: 'http://localhost:3000',
@@ -23,8 +24,8 @@ app.use('/api/product-images', pImagesRoutes)
 app.use('/api/addresses', addressesRoutes)
 app.use('/api/users', usersRoutes)
 app.use('/api/carts', cartsRoutes)
-app.use('/api/auth', autRoutes)
-
+app.use('/api/auth', authRoutes)
+app.use('/api/orders', ordersRoutes)
 app.listen(4000, () => {
     console.log('Server is Running on port 4000');
 })

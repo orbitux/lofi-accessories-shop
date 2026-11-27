@@ -1,5 +1,10 @@
 import { apiUrl } from "./api"
 
+export const getProductsHome = async () => {
+    const response = await apiUrl.get('/products')
+    return response.data
+}
+
 export const getProducts = async ({ search = '', page = 1, limit = 8, sort = 'newest', categoryId = null }) => {
 
     const response = await apiUrl.get('/products', {

@@ -1,7 +1,12 @@
+import { createOrder } from '@/api/orders'
 import { CreditCard, ShieldCheck, Truck, Wallet } from 'lucide-react'
-import React from 'react'
+import { useRouter } from 'next/navigation'
+import React, { useState } from 'react'
+import { toast } from 'sonner'
 
-const PaymentMethod = ({ items }) => {
+const PaymentMethod = ({ items, paymentMethod, onPaymentMethodChange, shippingData }) => {
+    const router = useRouter()
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const totalPrice = (items || []).reduce(
         (total, item) => total + Number(item.subtotal), 0
     )
@@ -9,21 +14,43 @@ const PaymentMethod = ({ items }) => {
     const finallyPrice = totalPrice + shippingPrice
     const paymentOptions = [
         {
+            value: 'online',
             title: 'پرداخت آنلاین',
             description: 'پرداخت امن از طریق درگاه بانکی',
             icon: CreditCard
         },
         {
+            value: 'card_transfer',
             title: 'کارت به کارت',
             description: 'پرداخت مستقیم و ارسال رسید',
             icon: Wallet
         },
         {
+            value: 'cash_on_delivery',
             title: 'پرداخت در محل',
             description: 'پرداخت هنگام تحویل سفارش با کارت بانکی',
             icon: Truck
         }
     ]
+    const handleCreateOrder = async () => {
+        if (!shippingData) {
+            toast.error('لطفا اطلاعات آدرس را تکمیل کنید')
+            return
+        }
+        try {
+            setIsSubmitting(true)
+            const result = await createOrder(shippingData, paymentMethod)
+            const orderId = result.order.orderId
+            router.push(`/checkout/result/${orderId}`)
+        } catch (error) {
+            toast.error(
+                error.response?.data?.message ||
+                'ثبت سفارش با خطا مواجه شد'
+            )
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
     return (
         <aside className='h-fit rounded-xl border border-mauve-200 bg-white p-5 md:p-6'>
             <div className='mb-6'>
@@ -64,7 +91,7 @@ const PaymentMethod = ({ items }) => {
                                 <label key={option.title}
                                     className='flex cursor-pointer items-center gap-3 rounded-lg border border-mauve-200 p-3 transition hover:border-mauve-400 has-checked:border-mauve-500'
                                 >
-                                    <input type="radio" name='paymentMethod' value={index} defaultChecked={index === 0}
+                                    <input type="radio" name='paymentMethod' value={option.value} checked={paymentMethod === option.value} onChange={() => onPaymentMethodChange(option.value)}
                                         className='accent-mauve-600'
                                     />
                                     <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-mauve-100 text-mauve-700'>
@@ -84,8 +111,10 @@ const PaymentMethod = ({ items }) => {
                     </div>
                 </div>
             </div>
-            <button type='button' className='mt-6 w-full rounded-lg bg-mauve-600 py-3 text-sm font-semibold text-white transition hover:bg-mauve-700'>
-                پرداخت و ثبت سفارش
+            <button type='button' className='mt-6 w-full rounded-lg bg-mauve-600 py-3 text-sm font-semibold text-white transition hover:bg-mauve-700'
+                onClick={handleCreateOrder}
+            >
+                {isSubmitting ? "در حال ثبت سفارش..." : "پرداخت و ثبت سفارش"}
             </button>
             <div className='mt-4 flex items-center justify-center gap-2 text-xs text-gray-500'>
                 <ShieldCheck size={16} />

@@ -49,7 +49,7 @@ const mapAddressToForm = (address) => ({
     unit: address.unit || '',
     postal_code: address.postal_code || ''
 })
-const ShippingForm = () => {
+const ShippingForm = ({ onShippingChange }) => {
     const [addresses, setAddresses] = useState([])
     const [selectedAddress, setSelectedAddress] = useState('new')
     const [loading, setLoading] = useState(true)
@@ -69,7 +69,8 @@ const ShippingForm = () => {
                         typeof value === 'string' ? value.trim() : value
                     ])
                 )
-                const newAddress = await createAddress(values)
+                onShippingChange?.(payload)
+                const newAddress = await createAddress(payload)
                 setAddresses(prev => [newAddress, ...prev])
                 setSelectedAddress(String(newAddress.id))
                 formik.setValues(mapAddressToForm(newAddress))
@@ -86,6 +87,9 @@ const ShippingForm = () => {
             }
         }
     })
+    useEffect(() => {
+        onShippingChange?.(formik.values)
+    }, [formik.values, onShippingChange])
     const getInputClass = (field) => {
         const hasError = formik.touched[field] && formik.errors[field]
         return `${inputClass} transition-all duration-200 ${hasError ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-100' :

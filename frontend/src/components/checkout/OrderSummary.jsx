@@ -5,7 +5,7 @@ import { LoaderCircle, Package, ShoppingBag } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import PaymentMethod from './PaymentMethod'
 
-const OrderSummary = () => {
+const OrderSummary = ({ paymentMethod, onPaymentMethodChange, shippingData }) => {
     const [items, setItems] = useState([])
     const [images, setImages] = useState([])
     const [loading, setLoading] = useState(false)
@@ -115,7 +115,7 @@ const OrderSummary = () => {
                         })
                     )}
                 </div>
-                <PaymentMethod items={items} />
+                <PaymentMethod items={items} paymentMethod={paymentMethod} onPaymentMethodChange={onPaymentMethodChange} shippingData={shippingData} />
             </div>
         </section>
     )
