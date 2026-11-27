@@ -6,7 +6,7 @@ import { BiSolidOffer } from "react-icons/bi";
 import { apiUrl } from '../../api/api';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
-import { getProductImages, getProducts, getProductVariants } from '@/api/product';
+import { getProductImages, getProducts, getProductsHome, getProductVariants } from '@/api/product';
 const SpecialOffer = () => {
     const [products, setProducts] = useState([])
     const [images, setImages] = useState([])
@@ -15,11 +15,11 @@ const SpecialOffer = () => {
         const getProductsFunc = async () => {
             try {
                 const [productRes, imageRes, variantRes] = await Promise.all([
-                    getProducts(),
+                    getProductsHome(),
                     getProductImages(),
                     getProductVariants()
                 ])
-                setProducts(productRes)
+                setProducts(productRes.products)
                 setImages(imageRes)
                 setVariants(variantRes)
             } catch (error) {

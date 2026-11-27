@@ -12,7 +12,7 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import '../../styles/slider.css'
 import { apiUrl } from '../../api/api';
-import { getProductImages, getProducts, getProductVariants } from '@/api/product';
+import { getProductImages, getProducts, getProductsHome, getProductVariants } from '@/api/product';
 const ProductCartSection = () => {
     const [products, setProducts] = useState([])
     const [images, setImages] = useState([])
@@ -21,11 +21,11 @@ const ProductCartSection = () => {
         const getData = async () => {
             try {
                 const [productsRes, imagesRes, variantsRes] = await Promise.all([
-                    getProducts(),
+                    getProductsHome(),
                     getProductImages(),
                     getProductVariants()
                 ])
-                setProducts(productsRes)
+                setProducts(productsRes.products)
                 setImages(imagesRes)
                 setVariants(variantsRes)
             } catch (error) {
