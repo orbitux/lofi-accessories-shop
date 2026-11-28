@@ -4,11 +4,18 @@ import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 
 export default function DashboardLayout({ children }) {
     return (
-        <div className="flex min-h-screen">
-            <ProtectedRoute>
+        <ProtectedRoute>
+            <div dir="rtl" className="flex min-h-screen bg-mauve-50">
                 <DashboardSidebar />
-                <main className="flex flex-col items-center w-full gap-10"><DashboardHeader />{children}</main>
-            </ProtectedRoute>
-        </div>
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <DashboardHeader />
+                    <main className="w-full flex-1 p-4 md:p-8">
+                        <div className="mx-auto w-full max-w-7xl">
+                            {children}
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </ProtectedRoute>
     );
 }

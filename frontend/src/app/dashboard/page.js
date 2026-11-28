@@ -4,7 +4,7 @@ import RecentOrders from "@/components/dashboard/RecentOrders";
 
 export default function Dashboard() {
     return (
-        <main>
+        <main className="space-y-6">
             <DashboardWelcome />
             <DashboardStats />
             <RecentOrders />

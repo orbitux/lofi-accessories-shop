@@ -8,66 +8,91 @@ import { CgProfile } from "react-icons/cg";
 import { IoIosSettings } from "react-icons/io";
 import { IoExitOutline } from "react-icons/io5";
 import { useAuth } from '@/context/AuthContext';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import Image from 'next/image';
+
+const menuItems = [
+    {
+        icon: <BiSolidDashboard size={24} />,
+        text: "داشبورد",
+        link: '/dashboard'
+    },
+    {
+        icon: <CiShoppingBasket size={24} />,
+        text: "سفارش های من",
+        link: '/dashboard/my-orders'
+    },
+    {
+        icon: <FaHome size={24} />,
+        text: "آدرس ها",
+        link: '/dashboard/addresses'
+    },
+    {
+        icon: <CgProfile size={24} />,
+        text: "پروفایل",
+        link: '/dashboard/profile'
+    },
+    {
+        icon: <IoIosSettings size={24} />,
+        text: "تنظیمات کاربری",
+        link: '/user-setting'
+    }
+]
 
 const DashboardSidebar = () => {
     const { logout } = useAuth()
     const router = useRouter()
+    const pathname = usePathname()
     const handleLogout = async () => {
         await logout()
         router.replace('/login')
     }
-    const menuItems = [
-        {
-            icon: <BiSolidDashboard size={24} />,
-            text: "داشبورد",
-            link: '/dashboard'
-        },
-        {
-            icon: <CiShoppingBasket size={24} />,
-            text: "سفارش های من",
-            link: '/dashboard/my-orders'
-        },
-        {
-            icon: <FaHome size={24} />,
-            text: "آدرس ها",
-            link: '/dashboard/addresses'
-        },
-        {
-            icon: <CgProfile size={24} />,
-            text: "پروفایل",
-            link: '/dashboard/profile'
-        },
-        {
-            icon: <IoIosSettings size={24} />,
-            text: "تنظیمات کاربری",
-            link: '/'
-        }
-    ]
-    return (
-        <div>
-            <div className=' bg-mauve-300 w-100 h-screen overflow-auto'>
-                <div className='flex items-center justify-center'>
-                    <img src="/images/logo/logo.png" alt="" className='w-20 h-20 flex' />
-                    <span className='text-2xl'>حساب کاربری</span>
-                </div>
-                <div className='flex flex-col gap-5 mt-5 ps-3'>
-                    {menuItems.map((item, index) => (
-                        <Link href={item.link} key={index} className='flex items-center gap-2 hover:bg-mauve-600 hover:text-white rounded-2xl p-4'>
-                            <div className='flex items-center gap-5'>
-                                <div>{item.icon}</div>
-                                <span>{item.text}</span>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-                <div className='flex flex-col justify-end h-1/2'>
-                    <div className='w-full h-0.5 bg-mist-500'></div>
 
-                    <button onClick={handleLogout} className='flex cursor-pointer items-center gap-2 ps-2 p-4'> <IoExitOutline size={24} />خروج از حساب کاربری</button>
+    return (
+        <aside className='sticky top-0 flex h-screen w-20 shrink-0 flex-col border-l border-mauve-200 bg-white p-3 shadow-sm lg:w-64 lg:p-5'>
+
+            {/* Logo */}
+            <Link href={'/dashboard'}
+                className='mb-8 flex items-center justify-center gap-3 lg:justify-start '
+            >
+                <Image src={'/images/logo/logo.png'} alt='Lofi' width={48} height={48}
+                    className='h-10 w-10 object-contain lg:h-12 lg:w-12'
+                />
+                <div className='hidden lg:block'>
+                    <p className='text-lg font-bold text-mauve-800'>لوفی</p>
+                    <p className='text-xs text-mauve-500'>حساب کاربری</p>
                 </div>
+            </Link>
+
+            {/* Navigation */}
+            <nav className='flex flex-1 flex-col gap-2'>
+                {menuItems.map(item => {
+                    const Icon = item.icon
+                    const isActive = item.link === "/dashboard" ? pathname === item.link : pathname.startsWith(item.link)
+                    return (
+                        <Link key={item.link} href={item.link} title={item.text}
+                            className={`flex items-center justify-center gap-3 rounded-xl px-3 py-3 transition-colors lg:justify-start
+                            ${isActive ? 'bg-mauve-700 text-white shadow-sm' : 'text-mauve-700 hover:bg-mauve-100'}
+                            `}
+                        >
+                            {Icon}
+                            <span className='hidden text-sm font-medium lg:block'>
+                                {item.text}
+                            </span>
+                        </Link>
+                    )
+                })}
+            </nav>
+            {/* Logout */}
+            <div className='border-t border-mauve-200 pt-4'>
+                <button onClick={handleLogout} title='خروج از حساب کاربری'
+                    className='flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl px-3 py-3 text-red-500 transition-colors hover:bg-red-50 lg:justify-start'
+                >
+                    <IoExitOutline size={23} />
+                    <span className='hidden text-sm font-medium lg:block'>خروج از حساب کاربری</span>
+                </button>
             </div>
-        </div>
+        </aside>
     )
 }
 
