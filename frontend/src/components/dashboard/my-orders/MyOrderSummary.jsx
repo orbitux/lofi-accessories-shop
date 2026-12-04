@@ -24,7 +24,7 @@ const statusConfig = {
   },
   cancelled: {
     label: 'لغو شده',
-    className: 'bg-rode-50 text-rose-700 ring-rode-200'
+    className: 'bg-rode-50 text-rose-700 ring-rose-200'
   },
   returned: {
     label: 'مرجوع شده',

@@ -1,5 +1,6 @@
 import { createOrderService } from "../services/orders/createOrderService.js"
 import { getOrderByIdService } from "../services/orders/getOrderByIdService.js"
+import { getUserOrdersService } from "../services/orders/getUserOrdersService.js"
 
 export const createOrderController = async (req, res) => {
     try {
@@ -39,6 +40,20 @@ export const getOrderByIdController = async (req, res) => {
 
         res.status(500).json({
             message: "Failed to fetch order"
+        })
+    }
+}
+export const getUserOrdersController = async (req, res) => {
+    try {
+        const orders = await getUserOrdersService(req.user.id)
+        res.status(200).json({
+            orders
+        })
+    } catch (error) {
+        console.error(error)
+
+        res.status(500).json({
+            message: "Failed to fetch user orders"
         })
     }
 }
