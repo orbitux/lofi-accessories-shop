@@ -1,21 +1,28 @@
 import React from 'react'
-import { FaRegEdit } from "react-icons/fa";
-import { MdDelete } from "react-icons/md";
-import Add_address from './Add_address';
 import { BriefcaseBusiness, Home, MapPin, Pencil, Phone, RefreshCw, Trash2 } from 'lucide-react';
 
 const AddressBox = ({ addresses, loading, error, onRetry, onEdit, onDelete, deletingId }) => {
     if (loading) {
         return (
-            <section className="space-y-4">
+            <section className="space-y-4" aria-label="در حال دریافت آدرس‌ها">
                 {[1, 2].map(item => (
                     <div
                         key={item}
-                        className="animate-pulse rounded-2xl border border-gray-100 bg-white p-6"
+                        className="animate-pulse rounded-2xl border border-gray-100 bg-white p-5 md:p-6"
                     >
-                        <div className="h-5 w-32 rounded bg-gray-200" />
-                        <div className="mt-6 h-4 w-3/4 rounded bg-gray-100" />
-                        <div className="mt-4 h-4 w-1/2 rounded bg-gray-100" />
+                        <div className="flex items-center gap-3">
+                            <div className="h-11 w-11 rounded-xl bg-gray-200" />
+                            <div className="space-y-2">
+                                <div className="h-4 w-28 rounded bg-gray-200" />
+                                <div className="h-3 w-20 rounded bg-gray-100" />
+                            </div>
+                        </div>
+
+                        <div className="mt-6 space-y-3 border-t border-gray-100 pt-5">
+                            <div className="h-4 w-full rounded bg-gray-100" />
+                            <div className="h-4 w-2/3 rounded bg-gray-100" />
+                            <div className="h-4 w-1/3 rounded bg-gray-100" />
+                        </div>
                     </div>
                 ))}
             </section>
@@ -51,11 +58,11 @@ const AddressBox = ({ addresses, loading, error, onRetry, onEdit, onDelete, dele
         <section className='space-y-4 fa-num'>
             {addresses.map(address => (
                 <article key={address.id}
-                    className='rounded-2xl border border-mauve-100 bg-white p-5 shadow-sm transition hover:shadow-md md:p-6'
+                    className='rounded-2xl border border-mauve-100 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-mauve-200 hover:shadow-md md:p-6'
                 >
                     <div className='flex flex-wrap items-start justify-between gap-4'>
                         <div className='flex items-center gap-3'>
-                            <div className='flex h-11 w-11 items-center justify-center rounded-xl bg-mauve-50 text-mauve-700'>
+                            <div className='flex h-11 w-11 items-center justify-center rounded-xl bg-mauve-50 text-mauve-700 transition-colors duration-300 group-hover:bg-mauve-100'>
                                 {address.title === 'خانه' ? (
                                     <Home size={21} />
                                 ) : (
@@ -76,13 +83,20 @@ const AddressBox = ({ addresses, loading, error, onRetry, onEdit, onDelete, dele
                         <div className='flex items-center gap-2'>
                             <button
                                 onClick={() => onEdit(address)}
-                                className='flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-mauve-50 hover:text-mauve-700'>
+                                className='flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-mauve-50 hover:text-mauve-700
+                                active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mauve-400
+                                '>
                                 <Pencil size={17} />
                             </button>
                             <button
                                 onClick={() => onDelete(address.id)}
                                 disabled={deletingId === address.id}
-                                className='flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-rose-50 hover:text-rose-600'>
+                                className='flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition hover:bg-rose-50 hover:text-rose-600
+                                    active:scale-90
+                                    disabled:cursor-not-allowed disabled:opacity-50
+                                    focus-visible:outline-none
+                                    focus-visible:ring-2 focus-visible:ring-rose-400
+                                '>
                                 {deletingId === address.id ? (
                                     <RefreshCw size={17} className='animate-spin' />
                                 ) : (
@@ -103,7 +117,7 @@ const AddressBox = ({ addresses, loading, error, onRetry, onEdit, onDelete, dele
                         <div className='flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-500'>
                             <div>
                                 <span className='text-gray-500'>گیرنده:</span>
-                                {address.recipient}
+                                {address.recipient_name}
                             </div>
                         </div>
                         <div className='flex items-center gap-2'>
