@@ -9,7 +9,7 @@ export const getAddresses = async () => {
 }
 
 // Get one address
-export const getAddres = async (id) => {
+export const getAddress = async (id) => {
     const response = await apiUrl.get(`/addresses/${id}`, {
         withCredentials: true
     })

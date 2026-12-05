@@ -15,7 +15,7 @@ export const getAddressesService = async (id, userId) => {
     return result.rows[0]
 }
 // Create a new address
-export const postAddressServie = async (userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit) => {
+export const postAddressService = async (userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit) => {
     const result = await pool.query(
         "INSERT INTO addresses (user_id, title, recipient_name, phone, province, city, address, postal_code,plaque,unit) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING * "
         , [userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit]
@@ -26,14 +26,19 @@ export const postAddressServie = async (userId, title, recipient_name, phone, pr
 // Update an existing address
 export const updateAddressService = async (id, userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit) => {
     const result = await pool.query(
-        `UPDATE addresses SET title=$1,recipient_name=$2,phone=$3,province=$4, city = $5,
+        `UPDATE addresses SET 
+            title = $1,
+            recipient_name = $2,
+            phone = $3,
+            province = $4, 
+            city = $5,
             address = $6,
             postal_code = $7,
             plaque = $8,
             unit = $9,
             updated_at = CURRENT_TIMESTAMP
             WHERE id = $10 AND user_id = $11 RETURNING *
-            `
+            `,
         [title, recipient_name, phone, province, city, address, postal_code, plaque, unit, id, userId]
     )
     return result.rows[0]

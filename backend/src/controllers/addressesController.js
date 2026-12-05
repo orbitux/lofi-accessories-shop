@@ -1,4 +1,4 @@
-import { deleteAddressService, getAddressesService, getAllAddressesService, postAddressServie, updateAddressService } from "../services/addressesService.js"
+import { deleteAddressService, getAddressesService, getAllAddressesService, postAddressService, updateAddressService } from "../services/addressesService.js"
 // Get all addresses of the authenticated user
 export const getAllAddressesController = async (req, res) => {
     try {
@@ -36,7 +36,7 @@ export const postAddressController = async (req, res) => {
     try {
         const { title, recipient_name, phone, province, city, address, postal_code, plaque, unit } = req.body
         const userId = req.user.id
-        const result = await postAddressServie(userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit)
+        const result = await postAddressService(userId, title, recipient_name, phone, province, city, address, postal_code, plaque, unit)
         res.status(201).json(result)
     } catch (error) {
         console.error("create address error: ", error)
