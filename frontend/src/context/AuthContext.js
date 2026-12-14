@@ -83,11 +83,17 @@ const AuthProvider = ({ children }) => {
             setError(message)
         }
     }
+    const updateUser = (updatedUSer) => {
+        setUser(prev => ({
+            ...prev,
+            ...updatedUSer
+        }))
+    }
     useEffect(() => {
         checkAuth()
     }, [])
     return (
-        <AuthContext.Provider value={{ user, loading, error, login, register, logout }}>
+        <AuthContext.Provider value={{ user, loading, error, login, register, logout, updateUser }}>
             {children}
         </AuthContext.Provider>
     )

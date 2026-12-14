@@ -1,9 +1,11 @@
 import express from 'express'
-import { deleteUserController, getAllUsersController, getUserController, postUserController, updateUserController, } from '../controllers/usersController.js'
+
+import { authMiddleware } from '../middleware/authMiddleware.js'
+import { changeMyPasswordController, updateMyProfileController } from '../controllers/usersController.js'
+
 const router = express.Router()
-router.get('/', getAllUsersController)
-router.get('/:id', getUserController)
-router.post('/', postUserController)
-router.patch('/:id', updateUserController)
-router.delete('/:id', deleteUserController)
+
+router.patch('/profile', authMiddleware, updateMyProfileController)
+router.patch('/password', authMiddleware, changeMyPasswordController)
+
 export default router

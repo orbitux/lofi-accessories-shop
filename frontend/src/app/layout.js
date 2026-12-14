@@ -9,7 +9,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">
-      <body className="min-h-screen flex flex-col">
+      <body className="min-h-screen fa-num flex flex-col">
         <main className="flex-1">
           <Providers>
             {children}

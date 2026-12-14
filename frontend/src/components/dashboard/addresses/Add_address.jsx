@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import * as Yup from 'yup'
 import { useFormik } from 'formik';
 import { AnimatePresence, motion } from 'framer-motion';
+import { normalizeDigits } from '@/utils/normalizeDigits';
 const inputClassName = `w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-800
 outline-none transition placeholder:text-gray-400 focus:border-mauve-400 focus:bg-white focus:ring-2 focus:ring-mauve-100
 `
@@ -14,10 +15,10 @@ outline-none transition placeholder:text-gray-400 focus:border-mauve-400 focus:b
 const validationSchema = Yup.object({
     title: Yup.string().trim().min(2, 'عنوان آدرس حداقل باید 2 کاراکتر باشد').required('عنوان آدرس الزامی است'),
     recipient_name: Yup.string().trim().required('نام گیرنده الزامی است'),
-    phone: Yup.string().matches(/^09\d{9}$/, 'شماره موبایل معتبر نیست').required('شماره موبایل الزامی است'),
+    phone: Yup.string().transform((value) => normalizeDigits(value)).matches(/^09\d{9}$/, 'شماره موبایل معتبر نیست').required('شماره موبایل الزامی است'),
     province: Yup.string().trim().required('وارد کردن استان الزامی است'),
     city: Yup.string().trim().required('وارد کردن شهر الزامی است'),
-    postal_code: Yup.string().matches(/^\d{10}$/, 'کد پستی باید 10 رقم باشد').required('وارد کردن کد پستی الزامی است'),
+    postal_code: Yup.string().transform((value) => normalizeDigits(value)).matches(/^\d{10}$/, 'کد پستی باید 10 رقم باشد').required('وارد کردن کد پستی الزامی است'),
     plaque: Yup.string(),
     unit: Yup.string(),
     address: Yup.string().trim().min(10, 'آدرس باید حداقل 10 کاراکتر باشد').required('وارد کردن آدرس کامل الزامی میباشد')
@@ -43,15 +44,20 @@ const Add_address = ({ openAddModal, setOpenAddModal, address, onAddressCreated 
         onSubmit: async (values, { setSubmitting, setStatus }) => {
             try {
                 setStatus('')
+                const normalizedValues = {
+                    ...values,
+                    phone: normalizeDigits(values.phone),
+                    postal_code: normalizeDigits(values.postal_code)
+                }
                 if (isEditing) {
-                    await updateAddress(address.id, values)
+                    await updateAddress(address.id, normalizedValues)
                     toast.success('آدرس با موفقیت ویرایش شد', {
                         icon: <Pencil size={14} />,
                         duration: 5000,
                         style: { border: '1px solid #463947' }
                     })
                 } else {
-                    await createAddress(values)
+                    await createAddress(normalizedValues)
                     toast.success('آدرس با موفقیت ثبت شد', {
                         duration: 5000,
                         style: {
